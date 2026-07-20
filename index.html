@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DreamForge — Forgez votre entreprise à partir d'une idée</title>
+<meta name="description" content="DreamForge transforme une simple idée en projet d'entreprise structuré : business plan, étude de marché, finances, marque et feuille de route générés par IA en quelques minutes.">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffe1a8'/%3E%3Cstop offset='50%25' stop-color='%23f5b942'/%3E%3Cstop offset='100%25' stop-color='%23b8451f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%2308080a'/%3E%3Cpath d='M50 18 L79 35 V65 L50 82 L21 65 V35 Z' fill='none' stroke='url(%23g)' stroke-width='5'/%3E%3C/svg%3E">
+
+<style>
+/* ============================================================
+   DREAMFORGE — DESIGN SYSTEM
+   Concept : la forge. Noir = matière brute / atelier nocturne.
+   Blanc = structure, précision. Dégradé "braise" = la transformation
+   (le moment où l'idée devient projet). Utilisé avec parcimonie :
+   uniquement sur les actions, les accents et l'animation signature.
+   ============================================================ */
+
+* , *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root{
+  --bg:#08080a;
+  --bg-1:#0d0d10;
+  --bg-2:#131316;
+  --bg-3:#1a1a1e;
+  --line: rgba(255,255,255,.08);
+  --line-2: rgba(255,255,255,.14);
+  --text:#f3f3f5;
+  --text-dim:#a4a4ac;
+  --text-dimmer:#68686f;
+
+  --ember-1:#ffe6b0;
+  --ember-2:#f5b942;
+  --ember-3:#e8802f;
+  --ember-4:#b8451f;
+  --ember-grad: linear-gradient(135deg, var(--ember-1) 0%, var(--ember-2) 42%, var(--ember-3) 75%, var(--ember-4) 100%);
+  --ember-grad-soft: linear-gradient(135deg, rgba(255,230,176,.16), rgba(232,128,47,.10));
+
+  --radius-s: 10px;
+  --radius-m: 16px;
+  --radius-l: 26px;
+  --container: 1180px;
+  --ease: cubic-bezier(.16,1,.3,1);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SF Mono", "SFMono-Regular", "Roboto Mono", Consolas, "Liberation Mono", monospace;
+}
+
+html{ font-size:16px; scroll-behavior:smooth; background:var(--bg); }
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+
+body{
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height:1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x:hidden;
+}
+
+img,svg{ display:block; max-width:100%; }
+a{ color:inherit; text-decoration:none; }
+ul{ list-style:none; }
+button{ font-family:inherit; cursor:pointer; }
+input, textarea{ font-family:inherit; }
+
+::selection{ background: var(--ember-3); color:#08080a; }
+
+:focus-visible{
+  outline: 2px solid var(--ember-2);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- layout utilities ---------- */
+.container{ width:100%; max-width:var(--container); margin:0 auto; padding:0 24px; }
+.section{ position:relative; padding: clamp(72px, 10vw, 140px) 0; }
+.section-tight{ padding: clamp(48px,6vw,88px) 0; }
+.section-head{ max-width:640px; margin-bottom: clamp(36px,5vw,64px); }
+.section-head.center{ margin-left:auto; margin-right:auto; text-align:center; }
+
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+  color: var(--ember-2); margin-bottom:16px;
+}
+.eyebrow::before{
+  content:""; width:6px; height:6px; border-radius:1px; background:var(--ember-grad);
+  transform:rotate(45deg); flex:none;
+}
+
+h1,h2,h3,h4{ font-weight:800; letter-spacing:-0.02em; line-height:1.08; }
+h2{ font-size:clamp(1.9rem, 3.6vw, 2.9rem); }
+h3{ font-size:clamp(1.2rem, 2vw, 1.5rem); letter-spacing:-0.01em; }
+.lead{ font-size:clamp(1rem,1.6vw,1.15rem); color:var(--text-dim); line-height:1.7; max-width:56ch; }
+
+.text-grad{
+  background: var(--ember-grad);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+
+.mono{ font-family:var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding: 14px 26px; border-radius: 999px; border:1px solid transparent;
+  font-size:.95rem; font-weight:600; white-space:nowrap;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .25s, background .25s, opacity .25s;
+  will-change: transform;
+}
+.btn:active{ transform: scale(.97); }
+.btn--primary{
+  background: var(--ember-grad); color:#1a0e02;
+  box-shadow: 0 8px 30px -8px rgba(232,128,47,.55);
+}
+.btn--primary:hover{ box-shadow: 0 12px 38px -6px rgba(232,128,47,.75); transform:translateY(-1px); }
+.btn--ghost{
+  background: rgba(255,255,255,.02); color:var(--text); border-color: var(--line-2);
+}
+.btn--ghost:hover{ background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.28); }
+.btn--sm{ padding:10px 18px; font-size:.85rem; }
+.btn--block{ width:100%; }
+.btn[disabled]{ opacity:.55; pointer-events:none; }
+.btn--loading .btn-label::after{
+  content:""; display:inline-block; width:14px; height:14px; margin-left:8px;
+  border-radius:50%; border:2px solid rgba(0,0,0,.25); border-top-color:#1a0e02;
+  animation: spin .7s linear infinite; vertical-align:-2px;
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+
+/* ============ PARTICLE CANVAS ============ */
+#particle-canvas{
+  position:fixed; inset:0; width:100vw; height:100vh; z-index:0;
+  pointer-events:none;
+}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  padding: 18px 0;
+  transition: background .4s var(--ease), border-color .4s var(--ease), padding .4s var(--ease);
+  border-bottom:1px solid transparent;
+}
+.nav.is-scrolled{
+  background: rgba(8,8,10,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-color: var(--line); padding:12px 0;
+}
+.nav .container{ display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.brand{ display:flex; align-items:center; gap:10px; font-weight:800; font-size:1.05rem; letter-spacing:-0.01em; }
+.brand-mark{ width:30px; height:30px; flex:none; }
+.nav-links{ display:flex; align-items:center; gap:32px; }
+.nav-links a{ font-size:.92rem; color:var(--text-dim); transition:color .2s; }
+.nav-links a:hover{ color:var(--text); }
+.nav-actions{ display:flex; align-items:center; gap:12px; }
+.nav-user{ display:none; align-items:center; gap:10px; }
+.nav-user.is-active{ display:flex; }
+.nav-avatar{
+  width:34px; height:34px; border-radius:50%; background:var(--ember-grad);
+  display:flex; align-items:center; justify-content:center; font-weight:800; font-size:.85rem; color:#1a0e02;
+}
+.nav-burger{
+  display:none; flex-direction:column; gap:5px; background:none; border:none; padding:8px;
+}
+.nav-burger span{ width:22px; height:2px; background:var(--text); transition:transform .3s, opacity .3s; }
+.mobile-menu{
+  position:fixed; inset:0; z-index:99; background:rgba(8,8,10,.98); backdrop-filter:blur(10px);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px;
+  opacity:0; pointer-events:none; transition:opacity .35s var(--ease);
+}
+.mobile-menu.is-open{ opacity:1; pointer-events:auto; }
+.mobile-menu a{ font-size:1.4rem; font-weight:700; }
+.mobile-menu .btn{ margin-top:12px; }
+
+@media (max-width:860px){
+  .nav-links, .nav-actions .btn--ghost{ display:none; }
+  .nav-burger{ display:flex; }
+}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative; min-height:100svh; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center; z-index:2;
+  padding: 140px 24px 80px;
+}
+.hero-inner{ max-width:900px; display:flex; flex-direction:column; align-items:center; }
+.hero .eyebrow{ justify-content:center; }
+.hero h1{
+  font-size:clamp(3rem, 9vw, 6.4rem); line-height:.98; letter-spacing:-0.035em;
+  margin-bottom:22px;
+}
+.hero h1 .w1{ color:var(--text); }
+.hero h1 .w2{ background:var(--ember-grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hero .lead{ max-width:52ch; margin:0 auto 36px; font-size:clamp(1.02rem,1.8vw,1.2rem); }
+.hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-bottom:56px; }
+
+.hero-example{
+  display:inline-flex; align-items:center; gap:10px; padding:10px 16px;
+  border:1px solid var(--line-2); border-radius:999px; background:rgba(255,255,255,.03);
+  font-size:.82rem; color:var(--text-dim); font-family:var(--font-mono);
+}
+.hero-example .dot{ width:6px; height:6px; border-radius:50%; background:var(--ember-2); flex:none; box-shadow:0 0 10px var(--ember-2); }
+
+.scroll-hint{
+  position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--text-dimmer);
+  animation: hint-bob 2.4s ease-in-out infinite;
+}
+.scroll-hint svg{ width:14px; height:14px; }
+@keyframes hint-bob{ 0%,100%{ transform:translate(-50%,0); opacity:.6;} 50%{ transform:translate(-50%,8px); opacity:1;} }
+
+@media (prefers-reduced-motion: reduce){ .scroll-hint{ animation:none; } }
+
+/* ============ GLASS PANEL / GENERATOR ============ */
+.glass{
+  background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+  border:1px solid var(--line-2);
+  border-radius: var(--radius-l);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
+
+.generator{
+  position:relative; z-index:2; padding: 0 24px clamp(80px,10vw,120px);
+}
+.generator-panel{
+  max-width: 900px; margin:0 auto; padding: clamp(24px,4vw,44px);
+}
+.generator-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:22px; }
+.stat-badge{
+  display:inline-flex; align-items:center; gap:10px; padding:9px 14px;
+  border:1px solid var(--line-2); border-radius:999px; font-size:.78rem; color:var(--text-dim);
+}
+.stat-badge b{ color:var(--text); font-family:var(--font-mono); }
+
+.idea-form textarea{
+  width:100%; resize:vertical; min-height:104px; background:rgba(0,0,0,.28);
+  border:1px solid var(--line-2); border-radius:var(--radius-m); color:var(--text);
+  padding:16px 18px; font-size:1rem; line-height:1.55; transition:border-color .25s, background .25s;
+}
+.idea-form textarea:focus{ border-color: var(--ember-3); background:rgba(0,0,0,.4); outline:none; }
+.idea-form textarea::placeholder{ color:var(--text-dimmer); }
+
+.refine-toggle{
+  display:inline-flex; align-items:center; gap:6px; margin-top:14px; font-size:.85rem; color:var(--text-dim);
+  background:none; border:none; padding:4px 0;
+}
+.refine-toggle svg{ width:14px; height:14px; transition:transform .3s var(--ease); }
+.refine-toggle.is-open svg{ transform:rotate(180deg); }
+
+.refine-fields{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px;
+  max-height:0; opacity:0; overflow:hidden; transition: max-height .4s var(--ease), opacity .3s var(--ease), margin .4s var(--ease);
+}
+.refine-fields.is-open{ max-height:200px; opacity:1; }
+.refine-fields input{
+  width:100%; background:rgba(0,0,0,.28); border:1px solid var(--line-2); border-radius:var(--radius-s);
+  color:var(--text); padding:11px 13px; font-size:.88rem;
+}
+.refine-fields input:focus{ border-color:var(--ember-3); outline:none; }
+@media (max-width:640px){ .refine-fields{ grid-template-columns:1fr; } }
+
+.idea-form-actions{ display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:20px; flex-wrap:wrap; }
+.forge-status{ font-size:.85rem; color:var(--text-dim); font-family:var(--font-mono); min-height:1.2em; }
+
+.forge-loader{ display:none; align-items:center; gap:12px; }
+.forge-loader.is-active{ display:flex; }
+.forge-orb{
+  width:22px; height:22px; border-radius:50%; position:relative; flex:none;
+  background: radial-gradient(circle at 35% 30%, var(--ember-1), var(--ember-3) 60%, var(--ember-4) 100%);
+  box-shadow: 0 0 18px rgba(232,128,47,.7);
+  animation: orb-pulse 1.1s ease-in-out infinite;
+}
+@keyframes orb-pulse{ 0%,100%{ transform:scale(.85); } 50%{ transform:scale(1.12); } }
+@media (prefers-reduced-motion: reduce){ .forge-orb{ animation:none; } }
+
+.form-error{
+  display:none; margin-top:16px; padding:14px 16px; border-radius:var(--radius-s);
+  background:rgba(184,69,31,.14); border:1px solid rgba(184,69,31,.4); font-size:.88rem; color:#ffcfae;
+}
+.form-error.is-active{ display:block; }
+
+/* ---------- results ---------- */
+.results{ display:none; margin-top:34px; }
+.results.is-active{ display:block; animation: results-in .6s var(--ease); }
+@keyframes results-in{ from{ opacity:0; transform:translateY(14px);} to{ opacity:1; transform:translateY(0);} }
+
+.results-header{
+  display:flex; align-items:center; gap:16px; flex-wrap:wrap; justify-content:space-between;
+  padding-bottom:22px; margin-bottom:22px; border-bottom:1px solid var(--line);
+}
+.results-id{ display:flex; align-items:center; gap:14px; }
+.result-logo{ width:52px; height:52px; border-radius:14px; flex:none; }
+.results-id h3{ margin-bottom:2px; }
+.results-id p{ font-size:.85rem; color:var(--text-dim); }
+.results-actions{ display:flex; gap:10px; flex-wrap:wrap; }
+
+.result-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+@media (max-width:760px){ .result-grid{ grid-template-columns:1fr; } }
+
+.result-card{
+  background: rgba(255,255,255,.025); border:1px solid var(--line); border-radius:var(--radius-m);
+  padding:22px;
+}
+.result-card h4{
+  font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ember-2);
+  margin-bottom:14px; font-weight:700;
+}
+.result-card p{ font-size:.92rem; color:var(--text-dim); margin-bottom:8px; }
+.result-card p b{ color:var(--text); font-weight:600; }
+.result-card ul li{
+  font-size:.9rem; color:var(--text-dim); padding-left:16px; position:relative; margin-bottom:7px; line-height:1.5;
+}
+.result-card ul li::before{
+  content:""; position:absolute; left:0; top:.55em; width:5px; height:5px; background:var(--ember-2); border-radius:1px; transform:rotate(45deg);
+}
+.result-card--full{ grid-column:1/-1; }
+
+.swot-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media (max-width:500px){ .swot-grid{ grid-template-columns:1fr; } }
+.swot-block h5{ font-size:.78rem; color:var(--text); margin-bottom:8px; font-weight:700; }
+
+.stat-tiles{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+@media (max-width:760px){ .stat-tiles{ grid-template-columns:1fr 1fr; } }
+.stat-tile{ background:rgba(0,0,0,.25); border:1px solid var(--line); border-radius:var(--radius-s); padding:14px; }
+.stat-tile span{ display:block; font-size:.7rem; color:var(--text-dimmer); text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px; }
+.stat-tile b{ font-family:var(--font-mono); font-size:1.05rem; }
+
+.brand-swatches{ display:flex; gap:10px; margin-bottom:14px; }
+.swatch{ width:38px; height:38px; border-radius:10px; border:1px solid var(--line-2); }
+
+.roadmap-list{ display:flex; flex-direction:column; gap:14px; }
+.roadmap-item{ display:flex; gap:16px; }
+.roadmap-num{
+  flex:none; width:30px; height:30px; border-radius:50%; border:1px solid var(--line-2);
+  display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:.78rem; color:var(--ember-2);
+}
+.roadmap-item h5{ font-size:.9rem; margin-bottom:4px; }
+.roadmap-item span{ font-size:.75rem; color:var(--text-dimmer); }
+
+.my-projects{ margin-top:18px; }
+.my-projects-list{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+.my-project-row{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:11px 14px; border:1px solid var(--line); border-radius:var(--radius-s); background:rgba(255,255,255,.02);
+  font-size:.86rem; text-align:left; width:100%; color:var(--text-dim);
+}
+.my-project-row:hover{ border-color:var(--line-2); color:var(--text); }
+.my-project-row b{ color:var(--text); font-weight:600; }
+
+/* ============ HOW IT WORKS ============ */
+.steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+@media (max-width:900px){ .steps{ grid-template-columns:1fr 1fr; } }
+@media (max-width:560px){ .steps{ grid-template-columns:1fr; } }
+.step{ position:relative; padding-top:8px; }
+.step-num{
+  font-family:var(--font-mono); font-size:.85rem; color:var(--ember-2); margin-bottom:14px; display:block;
+}
+.step h3{ margin-bottom:10px; font-size:1.1rem; }
+.step p{ font-size:.9rem; color:var(--text-dim); }
+.step-line{ height:1px; background:linear-gradient(90deg, var(--line-2), transparent); margin-top:20px; }
+
+/* ============ FEATURES ============ */
+.feature-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+@media (max-width:900px){ .feature-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:600px){ .feature-grid{ grid-template-columns:1fr; } }
+.feature-card{
+  border:1px solid var(--line); border-radius:var(--radius-m); padding:26px;
+  background: rgba(255,255,255,.015);
+  transition: border-color .3s, background .3s, transform .3s var(--ease);
+}
+.feature-card:hover{ border-color:rgba(245,185,66,.35); background:rgba(255,255,255,.03); transform:translateY(-3px); }
+.feature-icon{
+  width:42px; height:42px; border-radius:12px; margin-bottom:18px;
+  display:flex; align-items:center; justify-content:center;
+  background: var(--ember-grad-soft); border:1px solid rgba(245,185,66,.25);
+}
+.feature-icon svg{ width:20px; height:20px; stroke:var(--ember-2); }
+.feature-card h3{ font-size:1.02rem; margin-bottom:8px; }
+.feature-card p{ font-size:.88rem; color:var(--text-dim); }
+
+/* ============ COMPARISON ============ */
+.compare{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+@media (max-width:760px){ .compare{ grid-template-columns:1fr; } }
+.compare-col{ border-radius:var(--radius-l); padding:32px; border:1px solid var(--line); }
+.compare-col.before{ background:rgba(255,255,255,.015); }
+.compare-col.after{
+  background: linear-gradient(160deg, rgba(245,185,66,.08), rgba(184,69,31,.05));
+  border-color: rgba(245,185,66,.3);
+}
+.compare-col h3{ margin-bottom:18px; font-size:1.05rem; }
+.compare-col.before h3{ color:var(--text-dim); }
+.compare-col.after h3{ color:var(--ember-1); }
+.compare-col li{ display:flex; align-items:flex-start; gap:10px; font-size:.92rem; padding:9px 0; border-bottom:1px solid var(--line); color:var(--text-dim); }
+.compare-col li:last-child{ border-bottom:none; }
+.compare-col.after li{ color:var(--text); }
+.compare-col li svg{ width:16px; height:16px; flex:none; margin-top:3px; }
+.compare-col.before li svg{ stroke:var(--text-dimmer); }
+.compare-col.after li svg{ stroke:var(--ember-2); }
+
+/* ============ TESTIMONIALS ============ */
+.testi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+@media (max-width:860px){ .testi-grid{ grid-template-columns:1fr; } }
+.testi-card{ border:1px solid var(--line); border-radius:var(--radius-m); padding:26px; background:rgba(255,255,255,.015); }
+.testi-card p{ font-size:.94rem; color:var(--text); margin-bottom:20px; line-height:1.6; }
+.testi-who{ display:flex; align-items:center; gap:12px; }
+.testi-avatar{
+  width:38px; height:38px; border-radius:50%; flex:none;
+  display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.8rem;
+  background: var(--bg-3); border:1px solid var(--line-2); color:var(--ember-2);
+}
+.testi-who span{ display:block; font-size:.8rem; color:var(--text-dimmer); }
+.testi-who b{ font-size:.88rem; }
+
+/* ============ PRICING ============ */
+.pricing-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:stretch; }
+@media (max-width:860px){ .pricing-grid{ grid-template-columns:1fr; } }
+.pricing-card{
+  border:1px solid var(--line); border-radius:var(--radius-l); padding:30px;
+  display:flex; flex-direction:column; background:rgba(255,255,255,.015);
+}
+.pricing-card--featured{
+  border-color: rgba(245,185,66,.5);
+  background: linear-gradient(165deg, rgba(245,185,66,.09), rgba(19,19,22,.4));
+  position:relative;
+}
+.pricing-featured-tag{
+  position:absolute; top:-13px; left:30px; background:var(--ember-grad); color:#1a0e02;
+  font-size:.68rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+  padding:5px 12px; border-radius:999px;
+}
+.pricing-name{ font-size:.85rem; color:var(--text-dim); margin-bottom:6px; }
+.pricing-price{ font-size:2.2rem; font-weight:800; letter-spacing:-0.02em; margin-bottom:4px; }
+.pricing-price span{ font-size:.95rem; font-weight:500; color:var(--text-dimmer); }
+.pricing-desc{ font-size:.85rem; color:var(--text-dim); margin-bottom:24px; }
+.pricing-features{ flex:1; display:flex; flex-direction:column; gap:11px; margin-bottom:26px; }
+.pricing-features li{ display:flex; gap:10px; font-size:.88rem; color:var(--text-dim); align-items:flex-start; }
+.pricing-features li svg{ width:15px; height:15px; flex:none; margin-top:3px; stroke:var(--ember-2); }
+
+/* ============ FAQ ============ */
+.faq-list{ max-width:760px; }
+.faq-item{ border-bottom:1px solid var(--line); }
+.faq-q{
+  width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px;
+  background:none; border:none; color:var(--text); text-align:left; padding:22px 4px;
+  font-size:1rem; font-weight:600;
+}
+.faq-q svg{ width:16px; height:16px; flex:none; transition:transform .35s var(--ease); stroke:var(--ember-2); }
+.faq-item.is-open .faq-q svg{ transform:rotate(45deg); }
+.faq-a{ max-height:0; overflow:hidden; transition:max-height .4s var(--ease); }
+.faq-a p{ padding:0 4px 22px; font-size:.92rem; color:var(--text-dim); max-width:64ch; }
+
+/* ============ FINAL CTA ============ */
+.final-cta{ text-align:center; }
+.final-cta-panel{ padding: clamp(48px,8vw,90px) clamp(24px,6vw,60px); border-radius:var(--radius-l); }
+
+/* ============ FOOTER ============ */
+.footer{ border-top:1px solid var(--line); padding: 64px 0 28px; position:relative; z-index:2; }
+.footer-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:32px; margin-bottom:48px; }
+@media (max-width:760px){ .footer-grid{ grid-template-columns:1fr 1fr; } }
+@media (max-width:480px){ .footer-grid{ grid-template-columns:1fr; } }
+.footer-brand p{ font-size:.86rem; color:var(--text-dim); margin-top:12px; max-width:32ch; }
+.footer-col h5{ font-size:.75rem; text-transform:uppercase; letter-spacing:.1em; color:var(--text-dimmer); margin-bottom:16px; }
+.footer-col a, .footer-col button{
+  display:block; background:none; border:none; text-align:left; width:100%;
+  font-size:.87rem; color:var(--text-dim); padding:6px 0;
+}
+.footer-col a:hover, .footer-col button:hover{ color:var(--text); }
+.footer-bottom{
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+  padding-top:28px; border-top:1px solid var(--line); font-size:.8rem; color:var(--text-dimmer);
+}
+.footer-credit{ color:var(--text-dim); }
+.footer-credit b{ background:var(--ember-grad); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:700; }
+
+/* ============ MODALS ============ */
+.modal-overlay{
+  position:fixed; inset:0; z-index:200; background:rgba(4,4,5,.72); backdrop-filter:blur(6px);
+  display:flex; align-items:center; justify-content:center; padding:20px;
+  opacity:0; pointer-events:none; transition:opacity .3s var(--ease);
+}
+.modal-overlay.is-open{ opacity:1; pointer-events:auto; }
+.modal{
+  width:100%; max-width:440px; max-height:86vh; overflow-y:auto;
+  background:var(--bg-2); border:1px solid var(--line-2); border-radius:var(--radius-l);
+  padding: 30px; transform:translateY(14px) scale(.98); transition:transform .35s var(--ease);
+}
+.modal-overlay.is-open .modal{ transform:translateY(0) scale(1); }
+.modal--legal{ max-width:620px; }
+.modal-top{ display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:6px; gap:12px; }
+.modal-close{ background:none; border:none; padding:6px; color:var(--text-dim); flex:none; }
+.modal-close svg{ width:18px; height:18px; }
+.modal h3{ margin-bottom:6px; }
+.modal-sub{ font-size:.85rem; color:var(--text-dim); margin-bottom:24px; }
+
+.auth-tabs{ display:flex; gap:6px; background:rgba(0,0,0,.3); padding:4px; border-radius:999px; margin-bottom:24px; }
+.auth-tab{ flex:1; padding:9px; border:none; background:none; border-radius:999px; font-size:.85rem; color:var(--text-dim); font-weight:600; }
+.auth-tab.is-active{ background:var(--bg-3); color:var(--text); }
+
+.field{ margin-bottom:14px; }
+.field label{ display:block; font-size:.78rem; color:var(--text-dim); margin-bottom:7px; }
+.field input{
+  width:100%; background:rgba(0,0,0,.3); border:1px solid var(--line-2); border-radius:var(--radius-s);
+  color:var(--text); padding:12px 14px; font-size:.9rem;
+}
+.field input:focus{ border-color:var(--ember-3); outline:none; }
+.field-hint{ font-size:.72rem; color:var(--text-dimmer); margin-top:6px; }
+
+.social-auth{ display:flex; flex-direction:column; gap:9px; margin-bottom:20px; }
+.social-btn{
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  padding:11px; border-radius:var(--radius-s); border:1px solid var(--line-2);
+  background:rgba(255,255,255,.02); font-size:.86rem; font-weight:600; color:var(--text);
+}
+.social-btn:hover{ background:rgba(255,255,255,.06); }
+.social-btn svg{ width:16px; height:16px; }
+.auth-divider{ display:flex; align-items:center; gap:12px; margin:18px 0; font-size:.72rem; color:var(--text-dimmer); text-transform:uppercase; letter-spacing:.08em; }
+.auth-divider::before, .auth-divider::after{ content:""; flex:1; height:1px; background:var(--line); }
+.auth-foot{ text-align:center; margin-top:18px; font-size:.82rem; color:var(--text-dim); }
+.auth-foot button{ background:none; border:none; color:var(--ember-2); font-weight:600; }
+.forgot-link{ display:block; text-align:right; font-size:.78rem; color:var(--text-dim); margin:-4px 0 16px; }
+
+.legal-body{ font-size:.86rem; color:var(--text-dim); line-height:1.7; }
+.legal-body h4{ font-size:.85rem; color:var(--text); margin:18px 0 8px; }
+.legal-body p{ margin-bottom:10px; }
+.legal-note{
+  margin-top:20px; padding:14px; border-radius:var(--radius-s); background:rgba(245,185,66,.08);
+  border:1px solid rgba(245,185,66,.25); font-size:.78rem; color:var(--text-dim);
+}
+
+/* toast */
+.toast{
+  position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:var(--bg-3); border:1px solid var(--line-2); border-radius:999px; padding:12px 22px;
+  font-size:.85rem; z-index:300; opacity:0; pointer-events:none; transition:opacity .3s, transform .3s;
+  display:flex; align-items:center; gap:10px;
+}
+.toast.is-active{ opacity:1; transform:translateX(-50%) translateY(0); }
+.toast .dot{ width:6px; height:6px; border-radius:50%; background:var(--ember-2); box-shadow:0 0 8px var(--ember-2); }
+
+/* reveal on scroll */
+.reveal{ opacity:0; transform:translateY(22px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.is-visible{ opacity:1; transform:translateY(0); }
+@media (prefers-reduced-motion: reduce){
+  .reveal{ opacity:1; transform:none; transition:none; }
+}
+
+@media print{
+  .nav, .hero, .generator-top, .idea-form, .footer, #particle-canvas, .scroll-hint, .section:not(#demo){ display:none !important; }
+  body{ background:#fff; color:#000; }
+  .results{ display:block !important; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="particle-canvas"></canvas>
+
+<!-- ===================== NAV ===================== -->
+<nav class="nav" id="siteNav">
+  <div class="container">
+    <a href="#top" class="brand">
+      <svg class="brand-mark" viewBox="0 0 100 100"><defs><linearGradient id="navg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffe6b0"/><stop offset="50%" stop-color="#f5b942"/><stop offset="100%" stop-color="#b8451f"/></linearGradient></defs><path d="M50 10 L86 30 V70 L50 90 L14 70 V30 Z" fill="none" stroke="url(#navg)" stroke-width="6"/></svg>
+      DreamForge
+    </a>
+    <div class="nav-links">
+      <a href="#features">Fonctionnalités</a>
+      <a href="#how">Comment ça marche</a>
+      <a href="#pricing">Tarifs</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn--ghost btn--sm" data-modal-target="authModal" data-auth-tab="login">Connexion</button>
+      <a href="#demo" class="btn btn--primary btn--sm">Essayer gratuitement</a>
+      <div class="nav-user" id="navUser">
+        <div class="nav-avatar" id="navAvatar">A</div>
+      </div>
+    </div>
+    <button class="nav-burger" id="burgerBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#features" data-close-mobile>Fonctionnalités</a>
+  <a href="#how" data-close-mobile>Comment ça marche</a>
+  <a href="#pricing" data-close-mobile>Tarifs</a>
+  <a href="#faq" data-close-mobile>FAQ</a>
+  <a href="#demo" class="btn btn--primary" data-close-mobile>Essayer gratuitement</a>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="eyebrow">Copilote entrepreneurial IA</div>
+    <h1><span class="w1">Dream</span><span class="w2">Forge</span></h1>
+    <p class="lead">Décrivez votre idée en une phrase. DreamForge la forge en business plan, étude de marché, prévisions financières, identité de marque et feuille de route — en quelques minutes.</p>
+    <div class="hero-ctas">
+      <a href="#demo" class="btn btn--primary">Forger mon projet →</a>
+      <a href="#how" class="btn btn--ghost">Voir comment ça marche</a>
+    </div>
+    <div class="hero-example mono">
+      <span class="dot"></span>
+      "Je veux ouvrir un restaurant japonais à Lyon avec un budget de 20 000 €"
+    </div>
+  </div>
+  <div class="scroll-hint">
+    Faites défiler
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+  </div>
+</header>
+
+<!-- ===================== DEMO / GENERATOR ===================== -->
+<section class="generator" id="demo">
+  <div class="generator-panel glass reveal">
+    <div class="generator-top">
+      <div>
+        <div class="eyebrow">Essayez maintenant</div>
+        <h2 style="font-size:clamp(1.5rem,3vw,2rem)">Écrivez votre idée. Regardez-la prendre forme.</h2>
+      </div>
+      <div class="stat-badge">Compatible avec <b class="mono">10 000 000+</b> combinaisons de projets</div>
+    </div>
+
+    <form class="idea-form" id="ideaForm">
+      <textarea id="ideaInput" maxlength="400" placeholder="Je veux ouvrir un restaurant japonais à Lyon avec un budget de 20 000 €..." required></textarea>
+
+      <button type="button" class="refine-toggle" id="refineToggle">
+        Préciser mon projet (facultatif)
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="refine-fields" id="refineFields">
+        <input type="text" id="refineBudget" placeholder="Budget (ex : 20 000 €)">
+        <input type="text" id="refineLocation" placeholder="Ville / pays">
+        <input type="text" id="refineDelay" placeholder="Délai souhaité">
+      </div>
+
+      <div class="idea-form-actions">
+        <button type="submit" class="btn btn--primary" id="generateBtn">
+          <span class="btn-label">Forger mon projet</span>
+        </button>
+        <div class="forge-loader" id="forgeLoader">
+          <div class="forge-orb"></div>
+          <span class="forge-status mono" id="forgeStatus">Analyse de votre idée…</span>
+        </div>
+      </div>
+      <div class="form-error" id="formError"></div>
+    </form>
+
+    <div class="results" id="results"><!-- injected by JS --></div>
+
+    <div class="my-projects" id="myProjectsWrap" style="display:none;">
+      <button class="refine-toggle" id="myProjectsToggle">
+        Mes projets sauvegardés
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="my-projects-list" id="myProjectsList" style="display:none;"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight" id="how">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Le processus</div>
+      <h2>De la phrase au plan d'action</h2>
+      <p class="lead" style="margin:16px auto 0;">Quatre étapes. Sans réunion, sans consultant, sans page blanche.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="step-num mono">01</span>
+        <h3>Décrivez</h3>
+        <p>Racontez votre idée comme vous la raconteriez à un ami — secteur, ville, budget, en une phrase.</p>
+        <div class="step-line"></div>
+      </div>
+      <div class="step reveal">
+        <span class="step-num mono">02</span>
+        <h3>L'IA analyse</h3>
+        <p>DreamForge étudie le marché, la concurrence locale, le public cible et les contraintes du projet.</p>
+        <div class="step-line"></div>
+      </div>
+      <div class="step reveal">
+        <span class="step-num mono">03</span>
+        <h3>Votre espace se forge</h3>
+        <p>Business plan, finances, identité de marque et feuille de route apparaissent, prêts à affiner.</p>
+        <div class="step-line"></div>
+      </div>
+      <div class="step reveal">
+        <span class="step-num mono">04</span>
+        <h3>Vous lancez</h3>
+        <p>Téléchargez vos documents, ajustez-les avec l'IA, et passez du projet à l'action.</p>
+        <div class="step-line"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Fonctionnalités</div>
+      <h2>Une équipe entière, dans un seul espace</h2>
+      <p class="lead" style="margin-top:16px;">Ce qu'il faudrait normalement un consultant, un designer et un comptable pour produire.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 12.5h5M9.5 15.5h5M9.5 9.5h2"/></svg></div>
+        <h3>Business plan automatique</h3>
+        <p>Résumé, vision, mission, valeurs, positionnement et plan d'action générés à partir de votre idée.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.35-4.35"/></svg></div>
+        <h3>Étude de marché</h3>
+        <p>Analyse de la demande, de la concurrence et des opportunités propres à votre secteur et votre ville.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M11 20V4M18 20v-7"/><path d="M4 20h16"/></svg></div>
+        <h3>Prévisions financières</h3>
+        <p>Investissement de départ, charges, seuil de rentabilité et modèle de revenus estimés.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5.5"/><circle cx="15" cy="15" r="5.5"/></svg></div>
+        <h3>Identité de marque & logo</h3>
+        <p>Nom, slogan, ton, palette de couleurs et un concept de logo cohérents avec votre projet.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg></div>
+        <h3>Site internet généré</h3>
+        <p>Structure Accueil, À propos, Services, Contact — prête à être adaptée à votre marque.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a2 2 0 002 2h1l3 5V6L6 9H5a2 2 0 00-2 2z"/><path d="M13 8a4 4 0 010 8"/></svg></div>
+        <h3>Stratégie marketing</h3>
+        <p>Positionnement, personas, canaux prioritaires et idées de contenus prêtes à publier.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2.5 3.5L16 11H5"/></svg></div>
+        <h3>Feuille de route</h3>
+        <p>Étapes, priorités et jalons, phase par phase, pour savoir précisément quoi faire ensuite.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M12 12v6M9.5 15.5L12 18l2.5-2.5"/></svg></div>
+        <h3>Documents exportables</h3>
+        <p>Business plan, résumé exécutif et checklists, prêts à imprimer ou à transmettre.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 5.5 0 0116 0c0 3-3.6 5.5-8 5.5-1 0-2-.1-2.9-.4L5 19l1-3.3C4.7 14.7 4 13.4 4 12z"/></svg></div>
+        <h3>IA conversationnelle</h3>
+        <p>Posez des questions, corrigez un document ou demandez une nouvelle idée, à tout moment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Avant / Après</div>
+      <h2>Ce que DreamForge change concrètement</h2>
+    </div>
+    <div class="compare reveal">
+      <div class="compare-col before">
+        <h3>Sans DreamForge</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg> Des semaines de recherche avant de démarrer</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg> Des dizaines d'outils différents à connecter</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg> Des consultants coûteux pour un premier cadrage</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg> Des documents à rédiger seul, sans retour</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg> Aucune vue d'ensemble du projet</li>
+        </ul>
+      </div>
+      <div class="compare-col after">
+        <h3>Avec DreamForge</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Un espace de travail généré en quelques minutes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Un seul copilote IA, du début à la fin</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Zéro consultant nécessaire pour démarrer</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Documents prêts à l'emploi et modifiables</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Tout centralisé, tout cohérent</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Avis</div>
+      <h2>Ils ont forgé leur projet</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <p>"J'ai eu un business plan cohérent en moins d'une heure, là où je bloquais depuis un mois sur une page blanche."</p>
+        <div class="testi-who"><div class="testi-avatar">LM</div><div><b>L. Moreau</b><span>Fondatrice, marque textile</span></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <p>"Ce qui m'a le plus servi, c'est d'avoir enfin une vue d'ensemble claire au lieu de dix documents éparpillés."</p>
+        <div class="testi-who"><div class="testi-avatar">KH</div><div><b>K. Haddad</b><span>Freelance, conseil</span></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <p>"L'étude de marché générée était étonnamment précise sur mon quartier. Ça m'a évité un mauvais choix d'emplacement."</p>
+        <div class="testi-who"><div class="testi-avatar">ST</div><div><b>S. Tanaka</b><span>Restauration</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Tarifs</div>
+      <h2>Un plan pour chaque étape</h2>
+    </div>
+    <div class="pricing-grid reveal">
+      <div class="pricing-card">
+        <div class="pricing-name">Starter</div>
+        <div class="pricing-price">Gratuit</div>
+        <p class="pricing-desc">Pour générer et tester votre premier projet.</p>
+        <ul class="pricing-features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> 1 projet actif</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Génération complète du plan</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Export imprimable</li>
+        </ul>
+        <a href="#demo" class="btn btn--ghost btn--block">Commencer gratuitement</a>
+      </div>
+      <div class="pricing-card pricing-card--featured">
+        <div class="pricing-featured-tag">Populaire</div>
+        <div class="pricing-name">Pro</div>
+        <div class="pricing-price">19€<span>/mois</span></div>
+        <p class="pricing-desc">Pour les porteurs de projet qui avancent sérieusement.</p>
+        <ul class="pricing-features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Projets illimités</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Régénération illimitée</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Marketing & feuille de route avancés</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Support prioritaire</li>
+        </ul>
+        <a href="#demo" class="btn btn--primary btn--block">Choisir Pro</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-name">Business</div>
+        <div class="pricing-price">49€<span>/mois</span></div>
+        <p class="pricing-desc">Pour les équipes et agences qui collaborent.</p>
+        <ul class="pricing-features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Tout Pro inclus</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Collaboration d'équipe</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Accès API</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Accompagnement dédié</li>
+        </ul>
+        <a href="#demo" class="btn btn--ghost btn--block">Choisir Business</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tight" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Questions fréquentes</div>
+      <h2>Tout ce qu'il faut savoir</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q">Qu'est-ce que DreamForge exactement ?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Un copilote entrepreneurial propulsé par l'IA : vous décrivez votre idée, DreamForge génère business plan, étude de marché, finances, marque et feuille de route.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Est-ce vraiment gratuit pour commencer ?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Oui. L'offre Starter permet de générer un premier projet complet sans carte bancaire.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Combien de temps faut-il pour générer mon projet ?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Quelques minutes : DreamForge analyse votre idée et construit votre espace de travail pendant que vous patientez.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Puis-je modifier les documents générés ?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Oui, chaque section peut être affinée, régénérée ou corrigée directement depuis votre espace de travail.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Mes données et mon idée sont-elles confidentielles ?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Votre idée et vos documents vous appartiennent. Le détail du traitement des données figure dans la politique de confidentialité, en pied de page.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Puis-je inviter mon équipe à collaborer ?<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>L'offre Business ouvre l'invitation de collaborateurs, les commentaires et l'historique des versions.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section final-cta">
+  <div class="container">
+    <div class="final-cta-panel glass reveal">
+      <div class="eyebrow" style="justify-content:center;">Prêt à commencer ?</div>
+      <h2>Votre prochaine entreprise<br>commence par une phrase.</h2>
+      <p class="lead" style="margin:18px auto 32px;">Aucune carte bancaire. Aucun logiciel à installer. Juste une idée.</p>
+      <a href="#demo" class="btn btn--primary">Forger mon projet →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <svg class="brand-mark" viewBox="0 0 100 100"><path d="M50 10 L86 30 V70 L50 90 L14 70 V30 Z" fill="none" stroke="#f5b942" stroke-width="6"/></svg>
+          DreamForge
+        </a>
+        <p>Le copilote IA qui transforme une idée en entreprise structurée, de la première inspiration au lancement.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Produit</h5>
+        <a href="#features">Fonctionnalités</a>
+        <a href="#how">Comment ça marche</a>
+        <a href="#pricing">Tarifs</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h5>Compte</h5>
+        <button data-modal-target="authModal" data-auth-tab="login">Connexion</button>
+        <button data-modal-target="authModal" data-auth-tab="signup">Créer un compte</button>
+      </div>
+      <div class="footer-col">
+        <h5>Légal</h5>
+        <button data-modal-target="legalModal" data-legal="mentions">Mentions légales</button>
+        <button data-modal-target="legalModal" data-legal="confidentialite">Politique de confidentialité</button>
+        <button data-modal-target="legalModal" data-legal="cgu">CGU</button>
+        <button data-modal-target="legalModal" data-legal="cookies">Cookies</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="footYear"></span> DreamForge. Tous droits réservés.</span>
+      <span class="footer-credit">by <b>Antonin Limorté</b></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== MODALS ===================== -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <div class="modal-top">
+      <div></div>
+      <button class="modal-close" data-modal-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="auth-tabs">
+      <button class="auth-tab is-active" data-tab="login">Connexion</button>
+      <button class="auth-tab" data-tab="signup">Inscription</button>
+    </div>
+
+    <div id="authPaneLogin">
+      <div class="social-auth">
+        <button class="social-btn" type="button">Continuer avec Google</button>
+        <button class="social-btn" type="button">Continuer avec Apple</button>
+        <button class="social-btn" type="button">Continuer avec GitHub</button>
+        <button class="social-btn" type="button">Continuer avec Microsoft</button>
+      </div>
+      <div class="auth-divider">ou</div>
+      <form id="loginForm">
+        <div class="field"><label>Email</label><input type="email" required placeholder="vous@exemple.com"></div>
+        <div class="field"><label>Mot de passe</label><input type="password" required placeholder="••••••••"></div>
+        <a class="forgot-link" href="javascript:void(0)" id="forgotLink">Mot de passe oublié ?</a>
+        <button class="btn btn--primary btn--block" type="submit">Se connecter</button>
+      </form>
+      <p class="auth-foot">Pas encore de compte ? <button data-tab="signup">Créer un compte</button></p>
+    </div>
+
+    <div id="authPaneSignup" style="display:none;">
+      <div class="social-auth">
+        <button class="social-btn" type="button">S'inscrire avec Google</button>
+        <button class="social-btn" type="button">S'inscrire avec Apple</button>
+        <button class="social-btn" type="button">S'inscrire avec GitHub</button>
+        <button class="social-btn" type="button">S'inscrire avec Microsoft</button>
+      </div>
+      <div class="auth-divider">ou</div>
+      <form id="signupForm">
+        <div class="field"><label>Nom</label><input type="text" id="signupName" required placeholder="Votre nom"></div>
+        <div class="field"><label>Email</label><input type="email" required placeholder="vous@exemple.com"></div>
+        <div class="field"><label>Mot de passe</label><input type="password" required placeholder="8 caractères minimum"></div>
+        <p class="field-hint">Un code de vérification vous sera demandé à la prochaine étape (double authentification).</p>
+        <button class="btn btn--primary btn--block" type="submit">Créer mon compte</button>
+      </form>
+      <p class="auth-foot">Déjà un compte ? <button data-tab="login">Se connecter</button></p>
+    </div>
+
+    <div id="authPane2FA" style="display:none;">
+      <p class="modal-sub">Entrez le code à 6 chiffres envoyé par email pour activer la double authentification.</p>
+      <div class="field"><label>Code de vérification</label><input type="text" id="twoFACode" maxlength="6" placeholder="000000"></div>
+      <button class="btn btn--primary btn--block" id="confirm2FA">Confirmer</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="legalModal">
+  <div class="modal modal--legal">
+    <div class="modal-top">
+      <h3 id="legalTitle">Mentions légales</h3>
+      <button class="modal-close" data-modal-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="legal-body" id="legalBody"><!-- injected by JS --></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="dot"></span><span id="toastMsg"></span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+'use strict';
+
+/* ============================================================
+   DREAMFORGE — APPLICATION SCRIPT
+   ============================================================ */
+
+var DF = {
+  reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+};
+
+document.addEventListener('DOMContentLoaded', function(){
+  initNav();
+  initMobileMenu();
+  initModals();
+  initAuthForms();
+  initReveal();
+  initFAQ();
+  initLegalContent();
+  initRefineToggle();
+  initMyProjectsToggle();
+  document.getElementById('footYear').textContent = new Date().getFullYear();
+  initParticles();     /* JS:PARTICLES */
+  initGenerator();     /* JS:GENERATOR */
+});
+
+/* ---------- nav ---------- */
+function initNav(){
+  var nav = document.getElementById('siteNav');
+  function onScroll(){
+    if (window.scrollY > 40) nav.classList.add('is-scrolled');
+    else nav.classList.remove('is-scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+}
+
+function initMobileMenu(){
+  var burger = document.getElementById('burgerBtn');
+  var menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function(){ menu.classList.toggle('is-open'); });
+  menu.querySelectorAll('[data-close-mobile]').forEach(function(el){
+    el.addEventListener('click', function(){ menu.classList.remove('is-open'); });
+  });
+}
+
+/* ---------- modals (event delegation, robust to later-inserted content) ---------- */
+function initModals(){
+  document.addEventListener('click', function(e){
+    var opener = e.target.closest('[data-modal-target]');
+    if (opener){
+      var modal = document.getElementById(opener.getAttribute('data-modal-target'));
+      if (modal){
+        modal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        var tab = opener.getAttribute('data-auth-tab');
+        if (tab) setAuthTab(tab);
+        var legalKey = opener.getAttribute('data-legal');
+        if (legalKey) showLegal(legalKey);
+      }
+    }
+    var closer = e.target.closest('[data-modal-close]');
+    if (closer){
+      closeAllModals();
+    }
+    if (e.target.classList && e.target.classList.contains('modal-overlay')){
+      closeAllModals();
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') closeAllModals();
+  });
+}
+function closeAllModals(){
+  document.querySelectorAll('.modal-overlay.is-open').forEach(function(m){ m.classList.remove('is-open'); });
+  document.body.style.overflow = '';
+}
+
+/* ---------- auth tabs (cosmetic/local demo only — no real backend) ---------- */
+function setAuthTab(which){
+  document.querySelectorAll('.auth-tab').forEach(function(t){ t.classList.toggle('is-active', t.getAttribute('data-tab') === which); });
+  document.getElementById('authPaneLogin').style.display = which === 'login' ? 'block' : 'none';
+  document.getElementById('authPaneSignup').style.display = which === 'signup' ? 'block' : 'none';
+  document.getElementById('authPane2FA').style.display = 'none';
+}
+function initAuthForms(){
+  document.addEventListener('click', function(e){
+    var tabBtn = e.target.closest('.auth-tab, .auth-foot button');
+    if (tabBtn && tabBtn.getAttribute('data-tab')) setAuthTab(tabBtn.getAttribute('data-tab'));
+  });
+
+  document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = this.querySelector('input[type=email]').value;
+    setDemoUser(email.split('@')[0] || 'Vous');
+    closeAllModals();
+    showToast('Connecté (mode démonstration)');
+  });
+
+  document.getElementById('signupForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('authPaneSignup').style.display = 'none';
+    document.getElementById('authPane2FA').style.display = 'block';
+  });
+
+  document.getElementById('confirm2FA').addEventListener('click', function(){
+    var name = document.getElementById('signupName').value || 'Vous';
+    setDemoUser(name);
+    closeAllModals();
+    showToast('Compte créé (mode démonstration)');
+  });
+
+  document.getElementById('forgotLink').addEventListener('click', function(){
+    showToast('Un lien de réinitialisation serait envoyé par email');
+  });
+}
+function setDemoUser(name){
+  var avatar = document.getElementById('navAvatar');
+  avatar.textContent = (name.trim()[0] || 'A').toUpperCase();
+  document.getElementById('navUser').classList.add('is-active');
+  try { window.storage && window.storage.set('df:user', JSON.stringify({ name: name })); } catch(e){}
+}
+
+/* ---------- reveal on scroll ---------- */
+function initReveal(){
+  var targets = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || DF.reducedMotion){
+    targets.forEach(function(t){ t.classList.add('is-visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting){ entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+    });
+  }, { threshold:.12, rootMargin:'0px 0px -60px 0px' });
+  targets.forEach(function(t){ io.observe(t); });
+}
+
+/* ---------- FAQ accordion (delegated) ---------- */
+function initFAQ(){
+  document.addEventListener('click', function(e){
+    var q = e.target.closest('.faq-q');
+    if (!q) return;
+    var item = q.closest('.faq-item');
+    var a = item.querySelector('.faq-a');
+    var wasOpen = item.classList.contains('is-open');
+    item.parentNode.querySelectorAll('.faq-item.is-open').forEach(function(o){
+      o.classList.remove('is-open'); o.querySelector('.faq-a').style.maxHeight = null;
+    });
+    if (!wasOpen){
+      item.classList.add('is-open');
+      a.style.maxHeight = a.scrollHeight + 'px';
+    }
+  });
+}
+
+/* ---------- refine toggle ---------- */
+function initRefineToggle(){
+  var btn = document.getElementById('refineToggle');
+  var panel = document.getElementById('refineFields');
+  btn.addEventListener('click', function(){
+    var open = panel.classList.toggle('is-open');
+    btn.classList.toggle('is-open', open);
+  });
+}
+function initMyProjectsToggle(){
+  var btn = document.getElementById('myProjectsToggle');
+  var list = document.getElementById('myProjectsList');
+  btn.addEventListener('click', function(){
+    var open = list.style.display === 'block';
+    list.style.display = open ? 'none' : 'block';
+    btn.classList.toggle('is-open', !open);
+  });
+}
+
+/* ---------- toast ---------- */
+var toastTimer = null;
+function showToast(msg){
+  var toast = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  toast.classList.add('is-active');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove('is-active'); }, 3200);
+}
+
+/* ---------- legal content ---------- */
+function initLegalContent(){ /* content wired in showLegal() */ }
+var LEGAL_CONTENT = {
+  mentions: {
+    title: 'Mentions légales',
+    html: '<p>Ce site est un projet édité et développé par Antonin Limorté.</p>' +
+      '<h4>Éditeur</h4><p>DreamForge — projet indépendant. Pour toute question, un moyen de contact sera indiqué avant mise en ligne publique.</p>' +
+      '<h4>Hébergement</h4><p>Les informations relatives à l\'hébergeur seront complétées lors du déploiement du site.</p>' +
+      '<h4>Propriété intellectuelle</h4><p>L\'ensemble des contenus (textes, visuels, marque DreamForge) est protégé et ne peut être reproduit sans autorisation.</p>' +
+      '<div class="legal-note">Modèle générique fourni à titre d\'exemple. À faire valider par un professionnel du droit avant toute exploitation commerciale.</div>'
+  },
+  confidentialite: {
+    title: 'Politique de confidentialité',
+    html: '<p>DreamForge respecte la confidentialité des idées et informations que vous saisissez.</p>' +
+      '<h4>Données collectées</h4><p>Idée de projet saisie, informations de compte (nom, email), préférences d\'utilisation.</p>' +
+      '<h4>Utilisation</h4><p>Ces données servent uniquement à générer votre espace de travail et à améliorer le service.</p>' +
+      '<h4>Vos droits</h4><p>Accès, rectification et suppression de vos données sur simple demande.</p>' +
+      '<div class="legal-note">Modèle générique fourni à titre d\'exemple. À faire valider par un professionnel du droit avant toute exploitation commerciale.</div>'
+  },
+  cgu: {
+    title: 'Conditions Générales d\'Utilisation',
+    html: '<p>L\'utilisation de DreamForge implique l\'acceptation pleine et entière des présentes conditions.</p>' +
+      '<h4>Objet</h4><p>DreamForge fournit une assistance générée par IA pour structurer un projet entrepreneurial. Les contenus générés sont des suggestions, pas des conseils professionnels engageants.</p>' +
+      '<h4>Responsabilité</h4><p>L\'utilisateur reste seul responsable des décisions prises sur la base des documents générés.</p>' +
+      '<div class="legal-note">Modèle générique fourni à titre d\'exemple. À faire valider par un professionnel du droit avant toute exploitation commerciale.</div>'
+  },
+  cookies: {
+    title: 'Politique de cookies',
+    html: '<p>DreamForge utilise un stockage local minimal, nécessaire au fonctionnement du service.</p>' +
+      '<h4>Finalité</h4><p>Conserver vos projets générés et vos préférences d\'affichage entre deux visites.</p>' +
+      '<h4>Contrôle</h4><p>Vous pouvez à tout moment demander la suppression de vos données sauvegardées.</p>' +
+      '<div class="legal-note">Modèle générique fourni à titre d\'exemple. À faire valider par un professionnel du droit avant toute exploitation commerciale.</div>'
+  }
+};
+function showLegal(key){
+  var data = LEGAL_CONTENT[key];
+  if (!data) return;
+  document.getElementById('legalTitle').textContent = data.title;
+  document.getElementById('legalBody').innerHTML = data.html;
+}
+
+/* ============================================================
+   JS:PARTICLES — placeholder, replaced in next build pass
+   ============================================================ */
+function initParticles(){
+  var canvas = document.getElementById('particle-canvas');
+  if (!window.THREE || !canvas) { if (canvas) canvas.style.display = 'none'; return; }
+
+  var renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+  } catch (e) { canvas.style.display = 'none'; return; }
+
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+  camera.position.z = 8.6;
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  var isSmall = window.innerWidth < 700;
+  var COUNT = isSmall ? 2400 : 5000;
+
+  var positions = new Float32Array(COUNT * 3);
+  var originals = new Float32Array(COUNT * 3);
+  var scattered = new Float32Array(COUNT * 3);
+  var colors = new Float32Array(COUNT * 3);
+
+  var cA = new THREE.Color(0xffe6b0);
+  var cB = new THREE.Color(0xf5b942);
+  var cC = new THREE.Color(0xb8451f);
+
+  var GOLDEN = Math.PI * (3 - Math.sqrt(5));
+  var BASE_R = 3.05;
+
+  for (var i = 0; i < COUNT; i++) {
+    var idx = i * 3;
+
+    /* composed state: fibonacci sphere warped into a faceted "forged gem" */
+    var yOff = ((i * (2 / COUNT)) - 1) + (1 / COUNT);
+    var rad = Math.sqrt(Math.max(0, 1 - yOff * yOff));
+    var theta = i * GOLDEN;
+    var px = Math.cos(theta) * rad;
+    var py = yOff;
+    var pz = Math.sin(theta) * rad;
+    var facet = 1 + 0.09 * Math.sin(px * 5.2) * Math.cos(pz * 4.1) + 0.05 * Math.sin(py * 7);
+    var r = BASE_R * facet;
+
+    originals[idx] = px * r; originals[idx + 1] = py * r; originals[idx + 2] = pz * r;
+
+    /* scattered state: chaotic shell, further out */
+    var st = Math.random() * Math.PI * 2;
+    var sp = Math.acos((Math.random() * 2) - 1);
+    var sr = 5.5 + Math.random() * 10.5;
+    scattered[idx] = sr * Math.sin(sp) * Math.cos(st);
+    scattered[idx + 1] = sr * Math.sin(sp) * Math.sin(st);
+    scattered[idx + 2] = sr * Math.cos(sp);
+
+    positions[idx] = originals[idx]; positions[idx + 1] = originals[idx + 1]; positions[idx + 2] = originals[idx + 2];
+
+    var m = Math.random();
+    var col = m < 0.5 ? cA.clone().lerp(cB, m * 2) : cB.clone().lerp(cC, (m - 0.5) * 2);
+    colors[idx] = col.r; colors[idx + 1] = col.g; colors[idx + 2] = col.b;
+  }
+
+  var geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+  var material = new THREE.PointsMaterial({
+    size: isSmall ? 0.05 : 0.045,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.9,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  });
+
+  var points = new THREE.Points(geometry, material);
+  scene.add(points);
+
+  var scrollFactor = 0, targetScroll = 0;
+
+  function updateScrollTarget() {
+    var heroEl = document.querySelector('.hero');
+    var range = (heroEl ? heroEl.offsetHeight : window.innerHeight) * 1.1;
+    targetScroll = Math.min(Math.max(window.scrollY / range, 0), 1);
+  }
+  window.addEventListener('scroll', updateScrollTarget, { passive: true });
+  updateScrollTarget();
+
+  function onResize() {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    updateScrollTarget();
+  }
+  window.addEventListener('resize', onResize);
+
+  var clock = new THREE.Clock();
+  var posAttr = geometry.attributes.position;
+  var arr = posAttr.array;
+
+  function tick() {
+    var t = clock.getElapsedTime();
+    scrollFactor += (targetScroll - scrollFactor) * 0.07;
+
+    for (var i = 0; i < COUNT; i++) {
+      var idx = i * 3;
+      var ox = originals[idx], oy = originals[idx + 1], oz = originals[idx + 2];
+      var sx = scattered[idx], sy = scattered[idx + 1], sz = scattered[idx + 2];
+      var dx = Math.sin(t * 0.5 + i * 0.7) * 0.035 * scrollFactor;
+      var dy = Math.cos(t * 0.4 + i * 0.9) * 0.035 * scrollFactor;
+      arr[idx] = ox + (sx - ox) * scrollFactor + dx;
+      arr[idx + 1] = oy + (sy - oy) * scrollFactor + dy;
+      arr[idx + 2] = oz + (sz - oz) * scrollFactor;
+    }
+    posAttr.needsUpdate = true;
+
+    points.rotation.y = t * 0.05 + scrollFactor * 1.1;
+    points.rotation.x = Math.sin(t * 0.12) * 0.09 + scrollFactor * 0.25;
+
+    canvas.style.opacity = Math.max(0.14, 0.92 - scrollFactor * 0.78);
+
+    renderer.render(scene, camera);
+  }
+
+  if (DF.reducedMotion) {
+    tick();
+  } else {
+    (function loop() { requestAnimationFrame(loop); tick(); })();
+  }
+}
+
+/* ============================================================
+   JS:GENERATOR — placeholder, replaced in next build pass
+   ============================================================ */
+function initGenerator(){
+  var form = document.getElementById('ideaForm');
+  var input = document.getElementById('ideaInput');
+  var btn = document.getElementById('generateBtn');
+  var loader = document.getElementById('forgeLoader');
+  var statusEl = document.getElementById('forgeStatus');
+  var errorEl = document.getElementById('formError');
+  var resultsEl = document.getElementById('results');
+  var myProjectsWrap = document.getElementById('myProjectsWrap');
+  var myProjectsList = document.getElementById('myProjectsList');
+  var statusTimer = null;
+
+  var STATUS_MESSAGES = ['Analyse de votre idée…','Étude du marché…','Construction du business plan…','Calcul des prévisions financières…','Définition de la marque…','Finalisation…'];
+
+  function cycleStatus(){
+    var i = 0;
+    statusEl.textContent = STATUS_MESSAGES[0];
+    statusTimer = setInterval(function(){ i = (i+1) % STATUS_MESSAGES.length; statusEl.textContent = STATUS_MESSAGES[i]; }, 1300);
+  }
+  function showFormError(msg){ errorEl.textContent = msg; errorEl.classList.add('is-active'); }
+  function esc(s){ var d = document.createElement('div'); d.textContent = (s == null ? '' : String(s)); return d.innerHTML; }
+  function listHTML(arr){ return '<ul>' + (arr||[]).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('') + '</ul>'; }
+
+  function buildLogoSVG(letter, colorA, colorB){
+    var uid = 'lg' + Math.random().toString(36).slice(2,8);
+    return '<svg viewBox="0 0 100 100" class="result-logo"><defs><linearGradient id="'+uid+'" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0%" stop-color="'+colorA+'"/><stop offset="100%" stop-color="'+colorB+'"/></linearGradient></defs>' +
+      '<rect width="100" height="100" rx="24" fill="#0d0d10" stroke="rgba(255,255,255,.12)"/>' +
+      '<path d="M50 14 L82 32 V68 L50 86 L18 68 V32 Z" fill="none" stroke="url(#'+uid+')" stroke-width="5"/>' +
+      '<text x="50" y="61" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-weight="800" font-size="34" fill="url(#'+uid+')">'+esc(letter)+'</text></svg>';
+  }
+
+  var SYSTEM_PROMPT = "Tu es le moteur d'analyse de DreamForge, un copilote entrepreneurial IA. L'utilisateur decrit une idee de projet ou d'entreprise, parfois avec budget, ville ou delai. " +
+    "Reponds UNIQUEMENT avec un objet JSON valide. Aucun texte avant ou apres, aucune balise markdown, aucun bloc de code. " +
+    "Chaque element de liste : 6 mots maximum. Chaque champ texte : une phrase courte. Sois specifique a CETTE idee precise, jamais generique. Devise par defaut : euros, contexte francophone sauf indication contraire. " +
+    'Si l\'idee est illegale, dangereuse ou nuisible (armes, drogues illicites, arnaques, exploitation d\'autrui, contenu illicite), reponds uniquement : {"error": true, "message": "phrase breve expliquant que ce type de projet ne peut pas etre accompagne"}. ' +
+    'Sinon, respecte exactement ce schema : {"error": false, "projectName": "", "tagline": "", "sector": "", "summary": "", "vision": "", "mission": "", "values": ["","",""], "targetAudience": "", "swot": {"strengths": ["","",""], "weaknesses": ["","",""], "opportunities": ["","",""], "threats": ["","",""]}, "brand": {"colorHex": "#RRGGBB", "colorHex2": "#RRGGBB", "tone": "", "logoLetter": "X"}, "financials": {"initialInvestment": "", "monthlyExpenses": "", "breakEven": "", "revenueModel": ""}, "roadmap": [{"phase": "", "duration": "", "tasks": ["","",""]}], "marketing": {"channels": ["","",""], "contentIdeas": ["","",""]}, "risks": ["","",""]}. ' +
+    "Le tableau roadmap doit contenir exactement 3 phases.";
+
+  function generateProject(userMessage){
+    return fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 1000,
+        system: SYSTEM_PROMPT,
+        messages: [{ role: 'user', content: userMessage }]
+      })
+    }).then(function(res){
+      if (!res.ok) throw new Error('API error ' + res.status);
+      return res.json();
+    }).then(function(payload){
+      var textBlocks = (payload.content || []).filter(function(b){ return b.type === 'text'; }).map(function(b){ return b.text; });
+      var raw = textBlocks.join('\n').trim();
+      raw = raw.replace(/^```json/i,'').replace(/^```/,'').replace(/```$/,'').trim();
+      var fb = raw.indexOf('{'), lb = raw.lastIndexOf('}');
+      if (fb >= 0 && lb > fb) raw = raw.slice(fb, lb+1);
+      return JSON.parse(raw);
+    });
+  }
+
+  function renderResults(data){
+    var colorA = (data.brand && data.brand.colorHex) || '#f5b942';
+    var colorB = (data.brand && data.brand.colorHex2) || '#b8451f';
+    var letter = (data.brand && data.brand.logoLetter) || (data.projectName ? data.projectName[0] : 'D');
+    var swot = data.swot || {}, fin = data.financials || {}, mk = data.marketing || {};
+
+    var html = '';
+    html += '<div class="results-header"><div class="results-id">' + buildLogoSVG(letter, colorA, colorB) +
+      '<div><h3>'+esc(data.projectName||'Votre projet')+'</h3><p>'+esc(data.tagline||'')+'</p></div></div>' +
+      '<div class="results-actions"><button type="button" class="btn btn--ghost btn--sm" id="printBtn">Imprimer / Exporter</button>' +
+      '<button type="button" class="btn btn--ghost btn--sm" id="newProjectBtn">Nouveau projet</button></div></div>';
+
+    html += '<div class="result-grid">';
+    html += '<div class="result-card result-card--full"><h4>Vue d\'ensemble</h4>' +
+      '<p><b>Secteur</b> — '+esc(data.sector)+'</p><p><b>Résumé</b> — '+esc(data.summary)+'</p>' +
+      '<p><b>Vision</b> — '+esc(data.vision)+'</p><p><b>Mission</b> — '+esc(data.mission)+'</p>' +
+      '<p><b>Public cible</b> — '+esc(data.targetAudience)+'</p>' +
+      '<p style="margin-top:10px;"><b>Valeurs</b></p>'+listHTML(data.values) + '</div>';
+
+    html += '<div class="result-card result-card--full"><h4>Marché & SWOT</h4><div class="swot-grid">' +
+      '<div class="swot-block"><h5>Forces</h5>'+listHTML(swot.strengths)+'</div>' +
+      '<div class="swot-block"><h5>Faiblesses</h5>'+listHTML(swot.weaknesses)+'</div>' +
+      '<div class="swot-block"><h5>Opportunités</h5>'+listHTML(swot.opportunities)+'</div>' +
+      '<div class="swot-block"><h5>Menaces</h5>'+listHTML(swot.threats)+'</div></div></div>';
+
+    html += '<div class="result-card result-card--full"><h4>Prévisions financières</h4><div class="stat-tiles">' +
+      '<div class="stat-tile"><span>Investissement initial</span><b class="mono">'+esc(fin.initialInvestment)+'</b></div>' +
+      '<div class="stat-tile"><span>Charges mensuelles</span><b class="mono">'+esc(fin.monthlyExpenses)+'</b></div>' +
+      '<div class="stat-tile"><span>Seuil de rentabilité</span><b class="mono">'+esc(fin.breakEven)+'</b></div>' +
+      '<div class="stat-tile"><span>Modèle de revenu</span><b style="font-size:.8rem;">'+esc(fin.revenueModel)+'</b></div></div></div>';
+
+    html += '<div class="result-card"><h4>Identité de marque</h4>' +
+      '<div class="brand-swatches"><div class="swatch" style="background:'+esc(colorA)+'"></div><div class="swatch" style="background:'+esc(colorB)+'"></div></div>' +
+      '<p><b>Ton</b> — '+esc((data.brand&&data.brand.tone)||'')+'</p></div>';
+
+    html += '<div class="result-card"><h4>Marketing</h4>' +
+      '<p style="margin-bottom:4px;"><b>Canaux</b></p>'+listHTML(mk.channels) +
+      '<p style="margin:10px 0 4px;"><b>Idées de contenu</b></p>'+listHTML(mk.contentIdeas)+'</div>';
+
+    html += '<div class="result-card result-card--full"><h4>Feuille de route</h4><div class="roadmap-list">' +
+      (data.roadmap||[]).map(function(phase,i){
+        return '<div class="roadmap-item"><div class="roadmap-num mono">'+(i+1)+'</div><div>' +
+          '<h5>'+esc(phase.phase)+' <span class="mono" style="color:var(--text-dimmer);">— '+esc(phase.duration)+'</span></h5>' +
+          listHTML(phase.tasks)+'</div></div>';
+      }).join('') + '</div></div>';
+
+    html += '<div class="result-card result-card--full"><h4>Risques à surveiller</h4>'+listHTML(data.risks)+'</div>';
+    html += '</div>';
+
+    resultsEl.innerHTML = html;
+    resultsEl.classList.add('is-active');
+    document.getElementById('printBtn').addEventListener('click', function(){ window.print(); });
+    document.getElementById('newProjectBtn').addEventListener('click', function(){
+      resultsEl.classList.remove('is-active'); resultsEl.innerHTML = ''; input.value = ''; input.focus();
+    });
+  }
+
+  function refreshMyProjects(){
+    if (!window.storage || !window.storage.list) return;
+    window.storage.list('df:project:').then(function(res){
+      var keys = (res && res.keys) || [];
+      if (!keys.length){ myProjectsWrap.style.display = 'none'; return; }
+      myProjectsWrap.style.display = 'block';
+      return Promise.all(keys.map(function(k){ return window.storage.get(k).catch(function(){ return null; }); }))
+        .then(function(items){
+          var records = items.filter(Boolean).map(function(it){ try { return JSON.parse(it.value); } catch(e){ return null; } })
+            .filter(Boolean).sort(function(a,b){ return new Date(b.date) - new Date(a.date); });
+          myProjectsList.innerHTML = records.map(function(r){
+            var d = new Date(r.date);
+            var dateStr = d.toLocaleDateString('fr-FR', { day:'numeric', month:'short' });
+            return '<button type="button" class="my-project-row" data-project-id="'+esc(r.id)+'"><b>'+esc(r.name)+'</b><span class="mono">'+dateStr+'</span></button>';
+          }).join('');
+        });
+    }).catch(function(){});
+  }
+
+  function saveProject(data){
+    if (!window.storage) return;
+    try {
+      var id = 'proj_' + Date.now();
+      var record = { id: id, name: data.projectName || 'Projet', date: new Date().toISOString(), data: data };
+      window.storage.set('df:project:' + id, JSON.stringify(record)).then(refreshMyProjects).catch(function(){});
+    } catch(e){}
+  }
+
+  myProjectsList.addEventListener('click', function(e){
+    var row = e.target.closest('[data-project-id]');
+    if (!row || !window.storage) return;
+    window.storage.get('df:project:' + row.getAttribute('data-project-id')).then(function(res){
+      if (!res) return;
+      renderResults(JSON.parse(res.value));
+      resultsEl.scrollIntoView({ behavior: DF.reducedMotion ? 'auto':'smooth', block:'start' });
+    }).catch(function(){});
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var idea = input.value.trim();
+    if (!idea) return;
+
+    var budget = document.getElementById('refineBudget').value.trim();
+    var location = document.getElementById('refineLocation').value.trim();
+    var delay = document.getElementById('refineDelay').value.trim();
+    var extra = [];
+    if (budget) extra.push('Budget : ' + budget);
+    if (location) extra.push('Lieu : ' + location);
+    if (delay) extra.push('Délai souhaité : ' + delay);
+    var userMessage = idea + (extra.length ? ('\n' + extra.join('. ')) : '');
+
+    errorEl.classList.remove('is-active'); errorEl.textContent = '';
+    resultsEl.classList.remove('is-active');
+    btn.setAttribute('disabled','true'); btn.classList.add('btn--loading');
+    loader.classList.add('is-active'); cycleStatus();
+
+    generateProject(userMessage).then(function(data){
+      clearInterval(statusTimer);
+      loader.classList.remove('is-active'); btn.removeAttribute('disabled'); btn.classList.remove('btn--loading');
+      if (data.error){ showFormError(data.message || "DreamForge ne peut pas accompagner ce type de projet. Essayez une autre idée."); return; }
+      renderResults(data);
+      saveProject(data);
+      resultsEl.scrollIntoView({ behavior: DF.reducedMotion ? 'auto':'smooth', block:'start' });
+    }).catch(function(){
+      clearInterval(statusTimer);
+      loader.classList.remove('is-active'); btn.removeAttribute('disabled'); btn.classList.remove('btn--loading');
+      showFormError("La génération a échoué (connexion instable ou service momentanément indisponible). Réessayez dans un instant.");
+    });
+  });
+
+  refreshMyProjects();
+}
+</script>
+</body>
+</html>
